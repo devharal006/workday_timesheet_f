@@ -32,7 +32,7 @@ export default function ApprovalFlow() {
     setLoading(true);
     setError(null);
     try {
-      const leavesRes = await fetch('http://localhost:5000/api/admin/all-leaves');
+      const leavesRes = await fetch('http://localhost:5000/api/admin/leave/all');
       if (!leavesRes.ok) {
         throw new Error('Failed to fetch all leaves.');
       }
