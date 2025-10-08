@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from "../config";
 
 export default function RegisterPage() {
   const [role, setRole] = useState('Employee');
@@ -26,7 +27,7 @@ export default function RegisterPage() {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/${role.toLowerCase()}/register`, {
+      const response = await fetch(`${API_BASE_URL}/api/${role.toLowerCase()}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password, role: role.toLowerCase() })

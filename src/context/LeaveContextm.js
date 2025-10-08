@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
+import { API_BASE_URL } from "../config";
 
 const LeaveContextm = createContext();
 
@@ -15,7 +16,7 @@ export const LeaveProviderm = ({ children }) => {
   const fetchLeaveRequests = async () => {
     if (user?._id && user?.role?.toLowerCase() === 'manager') {
       try {
-        const res = await fetch(`http://localhost:5000/api/manager/leave/email/${user.email}`);
+        const res = await fetch(`${API_BASE_URL}/api/manager/leave/email/${user.email}`);
         const data = await res.json();
         setRequests(Array.isArray(data) ? data : []);
         const statsCount = { pending: 1, approved: 1, rejected: 0 };
@@ -72,7 +73,7 @@ export const LeaveProviderm = ({ children }) => {
     };
 
     try {
-      const res = await fetch('http://localhost:5000/api/manager/leave', {
+      const res = await fetch('${API_BASE_URL}/api/manager/leave', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newRequest),
@@ -88,7 +89,7 @@ export const LeaveProviderm = ({ children }) => {
 
   const deleteLeaveRequest = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/manager/leave/${id}`, {
+      await fetch(`${API_BASE_URL}/api/manager/leave/${id}`, {
         method: 'DELETE',
       });
       await fetchLeaveRequests();

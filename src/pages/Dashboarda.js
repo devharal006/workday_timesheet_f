@@ -1,4 +1,4 @@
-// /*http://localhost:5000/api/admin/timesheet/weekly/${email}*/
+// /*${API_BASE_URL}/api/admin/timesheet/weekly/${email}*/
 // import React, { useEffect, useState } from 'react';
 // import {
 //   BarChart,
@@ -30,7 +30,7 @@
 //   const [userMap, setUserMap] = useState([]);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/api/admin/all')
+//     fetch('${API_BASE_URL}/api/admin/all')
 //       .then(res => res.json())
 //       .then(data => {
 //         const map = {};
@@ -45,7 +45,7 @@
 //   }, []);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/api/admin/recentl')
+//     fetch('${API_BASE_URL}/api/admin/recentl')
 //       .then(res => res.json())
 //       .then(data => setLeave(data))
 //       .catch(err => console.error('Failed to fetch:', err));
@@ -56,7 +56,7 @@
 
 //     const fetchTimesheetSummary = async () => {
 //       try {
-//         const res = await fetch(`http://localhost:5000/api/admin/timesheet/summary`);
+//         const res = await fetch(`${API_BASE_URL}/api/admin/timesheet/summary`);
 //         const timesheets = await res.json();
 
 //         const formatted = timesheets.map(entry => ({
@@ -77,8 +77,8 @@
 //   useEffect(() => {
 //     const fetchApprovedLeaves = async () => {
 //       try {
-//         const employeeRes = await fetch('http://localhost:5000/api/admin/leave/approved/employee');
-//         const managerRes = await fetch('http://localhost:5000/api/admin/leave/approved/manager');
+//         const employeeRes = await fetch('${API_BASE_URL}/api/admin/leave/approved/employee');
+//         const managerRes = await fetch('${API_BASE_URL}/api/admin/leave/approved/manager');
 
 //         const employeeLeaves = await employeeRes.json();
 //         const managerLeaves = await managerRes.json();
@@ -96,7 +96,7 @@
 //     const today = new Date('2025-06-09T00:00:00');
 //     const startDate = startOfWeek(addWeeks(today, offset), { weekStartsOn: 1 });
 //     const endDate = endOfWeek(addWeeks(today, offset), { weekStartsOn: 1 });
-//     const res = await fetch(`http://localhost:5000/api/admin/timesheet/weekly/${email}?weekStart=${startDate.toISOString()}`);
+//     const res = await fetch(`${API_BASE_URL}/api/admin/timesheet/weekly/${email}?weekStart=${startDate.toISOString()}`);
 //     const weeklyData = await res.json();
   
 //     const formatted = Object.entries(weeklyData).map(([day, hours]) => ({
@@ -378,6 +378,7 @@ import { useAuth } from '../context/AuthContext';
 import { UserCircle, Users } from 'lucide-react';
 import UserProfile from './UserProfile';
 import ManagerAssignment from './ManagerAssignment';
+import { API_BASE_URL } from "../config";
 
 const AdminDashboard = () => {
   const [chartData, setChartData] = useState([]);
@@ -396,7 +397,7 @@ const AdminDashboard = () => {
   const [userMap, setUserMap] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/admin/all')
+    fetch('${API_BASE_URL}/api/admin/all')
       .then(res => res.json())
       .then(data => {
         const map = {};
@@ -411,7 +412,7 @@ const AdminDashboard = () => {
   }, []);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/admin/recentl')
+    fetch('${API_BASE_URL}/api/admin/recentl')
       .then(res => res.json())
       .then(data => setLeave(data))
       .catch(err => console.error('Failed to fetch:', err));
@@ -422,7 +423,7 @@ const AdminDashboard = () => {
 
     const fetchTimesheetSummary = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/admin/timesheet/summary`);
+        const res = await fetch(`${API_BASE_URL}/api/admin/timesheet/summary`);
         const timesheets = await res.json();
 
         const formatted = timesheets.map(entry => ({
@@ -443,8 +444,8 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchApprovedLeaves = async () => {
       try {
-        const employeeRes = await fetch('http://localhost:5000/api/admin/leave/approved/employee');
-        const managerRes = await fetch('http://localhost:5000/api/admin/leave/approved/manager');
+        const employeeRes = await fetch('${API_BASE_URL}/api/admin/leave/approved/employee');
+        const managerRes = await fetch('${API_BASE_URL}/api/admin/leave/approved/manager');
 
         const employeeLeaves = await employeeRes.json();
         const managerLeaves = await managerRes.json();
@@ -462,7 +463,7 @@ const AdminDashboard = () => {
       const today = new Date('2025-06-09T00:00:00');
       const startDate = startOfWeek(addWeeks(today, offset), { weekStartsOn: 1 });
       const endDate = endOfWeek(addWeeks(today, offset), { weekStartsOn: 1 });
-      const res = await fetch(`http://localhost:5000/api/admin/timesheet/weekly/${email}?weekStart=${startDate.toISOString()}`);
+      const res = await fetch(`${API_BASE_URL}/api/admin/timesheet/weekly/${email}?weekStart=${startDate.toISOString()}`);
       const weeklyData = await res.json();
     
       const formatted = Object.entries(weeklyData).map(([day, hours]) => ({

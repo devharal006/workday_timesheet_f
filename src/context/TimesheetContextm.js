@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
+import { API_BASE_URL } from "../config";
 
 const TimesheetContextm = createContext();
 
@@ -19,7 +20,7 @@ export const TimesheetProviderm = ({ children }) => {
     const seedInitialEntries = async () => {
       if (user?.email && user?.role && !seeded) {
         try {
-          const endpoint = `http://localhost:5000/api/manager/timesheet/email/${user.email}`;
+          const endpoint = `${API_BASE_URL}/api/manager/timesheet/email/${user.email}`;
           const res = await fetch(endpoint);
           const data = await res.json();
 
@@ -28,7 +29,7 @@ export const TimesheetProviderm = ({ children }) => {
               const seededData = [];
 
               for (const entry of dummyData) {
-                const response = await fetch(`http://localhost:5000/api/manager/timesheet`, {
+                const response = await fetch(`${API_BASE_URL}/api/manager/timesheet`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({ ...entry, email: user.email, role: user.role }),
@@ -64,7 +65,7 @@ export const TimesheetProviderm = ({ children }) => {
     };
 
     try {
-      const response = await fetch(`http://localhost:5000/api/manager/timesheet`, {
+      const response = await fetch(`${API_BASE_URL}/api/manager/timesheet`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(entryWithMeta),

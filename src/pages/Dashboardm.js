@@ -45,7 +45,7 @@ const ManagerDashboard = () => {
         try {
             const today = new Date().toISOString().split("T")[0];
             const response = await fetch(
-                "http://localhost:5000/api/manager/attendance/checkin",
+                "${API_BASE_URL}/api/manager/attendance/checkin",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -78,7 +78,7 @@ const ManagerDashboard = () => {
             const timeOut = now.toLocaleTimeString();
 
             navigator.sendBeacon(
-                "http://localhost:5000/api/manager/attendance/timeout",
+                "${API_BASE_URL}/api/manager/attendance/timeout",
                 new Blob(
                     [JSON.stringify({ email: user.email, date, timeOut })],
                     { type: "application/json" }
@@ -94,7 +94,7 @@ const ManagerDashboard = () => {
     useEffect(() => {
         if (!user?.email) return;
 
-        fetch(`http://localhost:5000/api/manager/leave/email/${user.email}`)
+        fetch(`${API_BASE_URL}/api/manager/leave/email/${user.email}`)
             .then((res) => res.json())
             .then((data) => {
                 if (!Array.isArray(data)) return;
@@ -108,7 +108,7 @@ const ManagerDashboard = () => {
             })
             .catch((err) => console.error("Leave fetch error:", err));
 
-        fetch(`http://localhost:5000/api/manager/timesheet/email/${user.email}`)
+        fetch(`${API_BASE_URL}/api/manager/timesheet/email/${user.email}`)
             .then((res) => res.json())
             .then((data) => {
                 setTimesheetData(data); // This state holds the raw data from the DB

@@ -26,6 +26,7 @@ import LeaveCard from "../components/Manager/LeaveCard";
 import { useLeave } from "../context/LeaveContext";
 import { User } from "lucide-react";
 import UserProfile from "./UserProfile";
+import { API_BASE_URL } from "../config";
 
 const COLORS = ["#10B981", "#F59E0B", "#EF4444", "#3B82F6"];
 
@@ -47,7 +48,7 @@ const EmployeeDashboard = () => {
         try {
             const today = new Date().toISOString().split("T")[0];
             const response = await fetch(
-                "http://localhost:5000/api/employee/attendance/checkin",
+                "${API_BASE_URL}/api/employee/attendance/checkin",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -80,7 +81,7 @@ const EmployeeDashboard = () => {
             const timeOut = now.toLocaleTimeString();
 
             navigator.sendBeacon(
-                "http://localhost:5000/api/employee/attendance/timeout",
+                "${API_BASE_URL}/api/employee/attendance/timeout",
                 new Blob([JSON.stringify({ email: user.email, date, timeOut })], {
                     type: "application/json",
                 })
@@ -93,7 +94,7 @@ const EmployeeDashboard = () => {
     useEffect(() => {
         if (!user?.email) return;
 
-        fetch(`http://localhost:5000/api/employee/leave/email/${user.email}`)
+        fetch(`${API_BASE_URL}/api/employee/leave/email/${user.email}`)
             .then((res) => res.json())
             .then((data) => {
                 if (!Array.isArray(data)) return;
@@ -108,7 +109,7 @@ const EmployeeDashboard = () => {
             })
             .catch((err) => console.error("Leave fetch error:", err));
 
-        fetch(`http://localhost:5000/api/employee/timesheet/email/${user.email}`)
+        fetch(`${API_BASE_URL}/api/employee/timesheet/email/${user.email}`)
             .then((res) => res.json())
             .then((data) => {
                 setTimesheetData(data); 

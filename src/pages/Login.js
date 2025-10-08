@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from "../config";
 
 export default function LoginPage() {
   const [role, setRole] = useState('Employee');
@@ -27,7 +28,7 @@ export default function LoginPage() {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/${role.toLowerCase()}/login`, {
+      const response = await fetch(`${API_BASE_URL}/api/${role.toLowerCase()}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),

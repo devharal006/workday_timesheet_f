@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
+import { API_BASE_URL } from "../config";
 const LeaveContext = createContext();
 export const LeaveProvider = ({ children }) => {
   const { user } = useAuth();
@@ -17,11 +18,11 @@ export const LeaveProvider = ({ children }) => {
     let url = '';
 
     if (role === 'employee') {
-      url = `http://localhost:5000/api/employee/leave/email/${user.email}`;
+      url = `${API_BASE_URL}/api/employee/leave/email/${user.email}`;
     } else if (role === 'manager') {
-      url = `http://localhost:5000/api/manager/leave/all?email=${user.email}`;
+      url = `${API_BASE_URL}/api/manager/leave/all?email=${user.email}`;
     } else if (role === 'admin') {
-      url = `http://localhost:5000/api/admin/leave/all`;
+      url = `${API_BASE_URL}/api/admin/leave/all`;
     }
 
     const res = await fetch(url);
@@ -81,7 +82,7 @@ useEffect(() => {
       ],
     };
 
-    const endpoint ='http://localhost:5000/api/employee/leave';
+    const endpoint ='${API_BASE_URL}/api/employee/leave';
 
     try {
       const res = await fetch(endpoint, {
@@ -100,7 +101,7 @@ useEffect(() => {
 
   const deleteLeaveRequest = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/employee/leave/${id}`, {
+      await fetch(`${API_BASE_URL}/api/employee/leave/${id}`, {
         method: 'DELETE',
       });
       await fetchLeaveRequests(); 

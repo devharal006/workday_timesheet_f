@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Users, UserPlus, Trash2, AlertCircle, CheckCircle } from 'lucide-react';
+import { API_BASE_URL } from "../config";
 
 const ManagerAssignment = () => {
   const [managers, setManagers] = useState([]);
@@ -18,9 +19,9 @@ const ManagerAssignment = () => {
   const fetchData = async () => {
     try {
       const [managersRes, employeesRes, mappingsRes] = await Promise.all([
-        fetch('http://localhost:5000/api/admin/managers'),
-        fetch('http://localhost:5000/api/admin/employees'),
-        fetch('http://localhost:5000/api/admin/manemp')
+        fetch('${API_BASE_URL}/api/admin/managers'),
+        fetch('${API_BASE_URL}/api/admin/employees'),
+        fetch('${API_BASE_URL}/api/admin/manemp')
       ]);
 
       const managersData = await managersRes.json();
@@ -49,7 +50,7 @@ const ManagerAssignment = () => {
 
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/admin/manemp', {
+      const res = await fetch('${API_BASE_URL}/api/admin/manemp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -82,7 +83,7 @@ const ManagerAssignment = () => {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/admin/manemp/bulk', {
+      const res = await fetch('${API_BASE_URL}/api/admin/manemp/bulk', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ managerEmail })
@@ -108,7 +109,7 @@ const ManagerAssignment = () => {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/manemp/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/manemp/${id}`, {
         method: 'DELETE'
       });
 

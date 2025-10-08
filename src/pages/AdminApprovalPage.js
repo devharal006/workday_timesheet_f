@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from "../config";
 
 export default function ApprovalFlow() {
   const { user } = useAuth();
@@ -16,7 +17,7 @@ export default function ApprovalFlow() {
   const isAdmin = user?.role?.toLowerCase() === 'admin';
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/admin/all')
+    fetch('${API_BASE_URL}/api/admin/all')
       .then(res => res.json())
       .then(data => {
         const map = {};
@@ -32,7 +33,7 @@ export default function ApprovalFlow() {
     setLoading(true);
     setError(null);
     try {
-      const leavesRes = await fetch('http://localhost:5000/api/admin/leave/all');
+      const leavesRes = await fetch('${API_BASE_URL}/api/admin/leave/all');
       if (!leavesRes.ok) {
         throw new Error('Failed to fetch all leaves.');
       }
@@ -109,7 +110,7 @@ export default function ApprovalFlow() {
         return;
       }
   
-      const res = await fetch(`http://localhost:5000/api/${user.role.toLowerCase()}/leave/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/${user.role.toLowerCase()}/leave/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

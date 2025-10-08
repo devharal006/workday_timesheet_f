@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
 import { format, startOfWeek, endOfWeek, addWeeks, addDays } from 'date-fns';
+import { API_BASE_URL } from "../config";
 
 const ManagerTimesheetTrends = () => {
     const { user } = useAuth();
@@ -19,7 +20,7 @@ const ManagerTimesheetTrends = () => {
             const startDate = startOfWeek(addWeeks(today, offset), { weekStartsOn: 1 });
             const endDate = endOfWeek(addWeeks(today, offset), { weekStartsOn: 1 });
 
-            const res = await fetch(`http://localhost:5000/api/employee/timesheet/email/${email}`);
+            const res = await fetch(`${API_BASE_URL}/api/employee/timesheet/email/${email}`);
             const timesheets = await res.json();
             
             const weeklyData = [];
@@ -63,7 +64,7 @@ const ManagerTimesheetTrends = () => {
     
         const fetchData = async () => {
             try {
-                const res = await fetch(`http://localhost:5000/api/manager/timesheet/all?email=${user.email}`);
+                const res = await fetch(`${API_BASE_URL}/api/manager/timesheet/all?email=${user.email}`);
                 const timesheets = await res.json();
     
                 const hoursByEmployee = {};

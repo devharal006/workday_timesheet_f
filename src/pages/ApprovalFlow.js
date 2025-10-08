@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from "../config";
+
 export default function ApprovalFlowPage() {
   const { user } = useAuth();
   const [statusTab, setStatusTab] = useState('pending');
@@ -14,7 +16,7 @@ export default function ApprovalFlowPage() {
     const fetchLeaves = async () => {
       setLoading(true);
       setError(null);
-      const url = `http://localhost:5000/api/manager/leave/all?email=${user.email}&status=${statusTab}`;
+      const url = `${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=${statusTab}`;
       try {
         const res = await fetch(url);
         if (!res.ok) {
@@ -36,9 +38,9 @@ export default function ApprovalFlowPage() {
 
     const fetchCounts = async () => {
       try {
-        const pendingRes = await fetch(`http://localhost:5000/api/manager/leave/all?email=${user.email}&status=pending`);
-        const approvedRes = await fetch(`http://localhost:5000/api/manager/leave/all?email=${user.email}&status=approved`);
-        const rejectedRes = await fetch(`http://localhost:5000/api/manager/leave/all?email=${user.email}&status=rejected`);
+        const pendingRes = await fetch(`${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=pending`);
+        const approvedRes = await fetch(`${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=approved`);
+        const rejectedRes = await fetch(`${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=rejected`);
 
         const pendingData = await pendingRes.json();
         const approvedData = await approvedRes.json();
@@ -60,7 +62,7 @@ export default function ApprovalFlowPage() {
     if (!user || !user.role) return console.error('Missing user role');
 
     try {
-      const res = await fetch(`http://localhost:5000/api/manager/leave/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/manager/leave/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -76,7 +78,7 @@ export default function ApprovalFlowPage() {
       }
       setComment('');
       const refreshLeaves = async () => {
-        const url = `http://localhost:5000/api/manager/leave/all?email=${user.email}&status=${statusTab}`;
+        const url = `${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=${statusTab}`;
         const leavesRes = await fetch(url);
         const leavesData = await leavesRes.json();
         console.log(leavesData);
@@ -84,9 +86,9 @@ export default function ApprovalFlowPage() {
       };
 
       const refreshCounts = async () => {
-        const pendingRes = await fetch(`http://localhost:5000/api/manager/leave/all?email=${user.email}&status=pending`);
-        const approvedRes = await fetch(`http://localhost:5000/api/manager/leave/all?email=${user.email}&status=approved`);
-        const rejectedRes = await fetch(`http://localhost:5000/api/manager/leave/all?email=${user.email}&status=rejected`);
+        const pendingRes = await fetch(`${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=pending`);
+        const approvedRes = await fetch(`${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=approved`);
+        const rejectedRes = await fetch(`${API_BASE_URL}/api/manager/leave/all?email=${user.email}&status=rejected`);
 
         const pendingData = await pendingRes.json();
         const approvedData = await approvedRes.json();
