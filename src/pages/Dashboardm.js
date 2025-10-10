@@ -25,7 +25,7 @@ import { useNavigate } from "react-router-dom";
 import { User } from "lucide-react";
 import LeaveCard from "../components/Manager/LeaveCard";
 import UserProfile from "./UserProfile";
-
+import { API_BASE_URL } from "../config";
 const COLORS = ["#10B981", "#F59E0B", "#EF4444", "#3B82F6"];
 
 const ManagerDashboard = () => {
